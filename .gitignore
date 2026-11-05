@@ -1,11 +1,8 @@
 # Prerequisites
 *.d
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+# Objects
+obj/
 
 # Linker output
 *.ilk
@@ -29,12 +26,8 @@
 *.dylib
 
 # Executables
-*.exe
+bin/
 *.out
-*.app
-*.i*86
-*.x86_64
-*.hex
 
 # Debug files
 *.dSYM/
