@@ -7,12 +7,6 @@ SRC = $(wildcard src/*.c)
 OBJ_DIR = obj
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
 
-ifneq ($(filter clear,$(MAKECMDGOALS)),)
-ifneq ($(filter-out clear,$(MAKECMDGOALS)),)
-.NOTPARALLEL:
-endif
-endif
-
 all: $(TARGET_DIR)/$(TARGET)
 
 $(TARGET_DIR)/$(TARGET): $(OBJ)
