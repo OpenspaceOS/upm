@@ -1,16 +1,14 @@
 # UPM - United package manager
 
----
-
 A package manager for all linux-based operating systems and main for [OpenspaceOS](https://github.com/OpenspaceOS)
 
 ---
 
 Version - 0.0.git
 
-License - MIT
+License - GNU GPLv3
 
-Author - OpenspaceOS-KaG9S
+Author - OpenspaceOS
 
 ---
 
