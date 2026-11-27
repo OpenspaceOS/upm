@@ -2,7 +2,7 @@
 
 ---
 
-A package manager for all linux-based operating systems and main for [OpenspaceOS](https://github.com/openspaceos)
+A package manager for all linux-based operating systems and main for [OpenspaceOS](https://github.com/OpenspaceOS)
 
 ---
 
