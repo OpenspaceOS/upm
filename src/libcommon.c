@@ -1,0 +1,68 @@
+#include "libcommon.h"
+#include <string.h>
+
+size_t charpplen(char **values){
+    if(values == NULL){
+        return 0;
+    }
+
+    size_t len = 0;
+    while(values[len] != NULL){
+        len++;
+    }
+    return len;
+}
+
+int run(char *args[]){
+    return 0;
+}
+
+int strindex(char *value, char *cases[], int from){
+    for(int i = from; i<charpplen(cases); i++){
+        if(strcmp(cases[i], value)==0){
+            return i;
+        }
+    }
+    return -1;
+}
+
+char* substr(char* str, int start, int end){
+    if(start==end){return "";}
+    end = min(strlen(str),end);
+
+    char ret[start-end] = {};
+    for(int i = 0; i<(end-start); i++){
+        ret[i] = str[start+i];
+    }
+    return ret;
+}
+
+char** split(char* text, char* splitter){
+    int lens[2] = {strlen(text), strlen(splitter)};
+    int count = 0;
+    int poss[lens[0]/lens[1]+1] = {};
+    for(int i = 0; i<lens[0]; i++){
+        for(int j = 0; j<lens[1]; i++){
+            if(text[i+j]!=splitter[j]){
+                break;
+            }
+        }
+        count++;
+        poss[count] = i+lens[0];
+    }
+    poss[count+1] = lens[0];
+    char *ret[count] = {};
+    for(int i = 0; i<count; i++){
+        ret[i] = substr(text, poss[i], poss[i+1]-lens[1]);
+    }
+    return ret;
+}
+
+bool in(char *value, char **list){
+    for(int i = 0; i<charpplen(list); i++){
+        if(strcmp(value, list[i])==0){
+            return true;
+        }
+    }
+    return false;
+}
