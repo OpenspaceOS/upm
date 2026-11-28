@@ -102,7 +102,7 @@ upm install path/to/myreponame-installer.upf
 ```
 Or direcly:
 ```bash
-upm install https://some.ftp.server/myreponame/$arch/myreponame-installer.upf
+upm get -i https://some.ftp.server/myreponame/$arch/myreponame-installer.upf
 ```
 
 Then add next lines to config:
