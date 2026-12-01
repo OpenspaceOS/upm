@@ -1,0 +1,24 @@
+                         UPM - United package manager
+                              LICENSE - GNU v.3
+
+#################################################################################
+
+        Table of contents:
+    0. What is it
+    1. First commands
+    2. Useful commands and macros
+    3. Configuring
+    4. Forking and rewriting the code
+    5. End
+
+                                0. What is it
+    UPM is package manager made in common for OpenspaceOS ("Openspace operating
+system"), also redistructuble for all Linux-based distributions (next: distros).
+Main phylosophy of it is breaking all other phylosophies. More stable than
+pacman-based OS, less stable than Debian-based, using binaries instead of
+compliing from source, writen in C and not in easy lang, one big config file,
+and more.
+    It's created in mostly for OpenspaceOS, because this OS in not based on any
+distro, and don't have a package manager.
+    If you want to know more about it, go to source code in GitHub:
+    https://github.com/OpenspaceOS/upm
