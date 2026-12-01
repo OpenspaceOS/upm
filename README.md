@@ -16,14 +16,11 @@ Author - OpenspaceOS
 
 > \[!IMPORTANT]
 > You can't download this package via other package managers until offitial release, only build from git
->
 > Also for installing requied `sudo`
 
 ## With your package manager
 
-It can be your package manager like (apt, pacman, dnf, apk) and other.
-
-**READ DOCS.md FOR ALL INSTALLERS**
+[Install with your package manager](doc/DOCS.md#installing)
 
 **OR**
 
