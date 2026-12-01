@@ -51,17 +51,20 @@ upm help [chapter] [options]
 > \[!NOTE]
 > Here is alias for all help
 > `upm help <command>` is the same as `upm <command> --help`
+> Only for commands, not chapters
 
 **A lot of chapters here, if you want to see them, run command natively.**
 
-- header - the start of man's DB document
 - global_options - global options for almost every command
-- get - download package sources
-- install - install package from downloaded sources
+- get_install - download and install packages
 - remove - uninstall and remove the package from your system
 - fetch - get data from servers and mirrors about packages
+- upgrade - upgrade packages and system
 - connect_repo - connect repo to use them for download
-- list - list of all installed, downloaded, and fetched packages
+- querry - querry all of installed, downloaded, or fetched packages
+- config - configure how does upm works
+
+If no chapter specified, will show all docs.
 
 Options:
 - `--man` | `--less` | `--cat` - option how to display this text
