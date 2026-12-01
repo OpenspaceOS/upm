@@ -1,6 +1,6 @@
 # UPM - United package manager
 
-A package manager for all linux-based operating systems and main for [OpenspaceOS](https://github.com/OpenspaceOS)
+A package manager for all linux-based operating systems and main for [OpenspaceOS](https://github.com/OpenspaceOS).
 
 ---
 
@@ -15,27 +15,25 @@ Author - OpenspaceOS
 # Installing
 
 > \[!IMPORTANT]
-> You can't download this package via other package managers until offitial release, only build from git
-> Also for installing requied `sudo`
-
-## With your package manager
+> You can't download this package via other package managers until offitial release, only build from git.
+> Also for installing requied `sudo`.
 
 [Install with your package manager](doc/DOCS.md#installing)
 
 **OR**
 
-## From git
+__From git__
 
 Short (and simple) command (via curl):
-
 ```bash
 curl -L -O https://github.com/Openspaceos/upm/blob/main/install.sh | sh
 ```
+It will make small functional upm image that only can download and install packages, nothing more.
 
 # Commands
 
 > \[!NOTE]
-> All commands are here is subcommands for global util `upm` will represent as `upm <command>`
+> All commands are here is subcommands for global util `upm` will represent as `upm <command>`.
 
 - help
 - get
@@ -52,4 +50,4 @@ Full docs for all commands were transfered to file [DOCS.md](doc/DOCS.md).
 
 # End
 
-Anyways, thanks if you will use this PM!
+Anyways, thanks if you will use UPM!
