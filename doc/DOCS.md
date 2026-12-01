@@ -74,7 +74,7 @@ Options:
 ## Global options and header
 
 Global Options:
-- `-y` | `--yes` - automaticaly answer "yes`" for all questions
+- `-y` | `--yes` - automaticaly answer "yes" for all questions
 - `-S` | `--sudo` - installing, removing, using package or using repo only if superuser were used
 - `-h` | `--help` - display help of command
 

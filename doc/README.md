@@ -10,3 +10,4 @@ Here you can see list of files in documentation for different parts of UPM manag
 
 - [This README](./README.md)
 - [CONFIGURING for upm](./CONFIGURING.md)
+- [Full DOCs](./DOCS.md)
