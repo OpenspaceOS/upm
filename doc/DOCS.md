@@ -77,6 +77,9 @@ Global Options:
 - `-y` | `--yes` - automaticaly answer "yes" for all questions
 - `-S` | `--sudo` - installing, removing, using package or using repo only if superuser were used
 - `-h` | `--help` - display help of command
+- `-F` | `--force` - force action
+- `-V` | `--verbose` - display logs and more info
+- `-n` | `--no-action` - don't do anything
 
 Here is header of manDB document about upm:
 
@@ -100,10 +103,10 @@ upm get <packages_names> [options]
 
 Options:
 - all global options
-- `--d[u] <dir>` - download a package source to dir, and unpack if [u] option is specified
 - `-i` | `--install` - install when downloaded; alias for `upm get; upm install;`
-- `--mirror [mirror]` - download from mirror (may be useful for speed optimisation on VPN)
-- `--repo [repo]` - download from repo (may be useful if there is a package)
+- `--mirror <mirror>` - download from mirror (may be useful for speed optimisation on VPN)
+- `--repo <repo>` - download from repo (may be useful if there is a package)
+- `-f` | `--fetch` - fetch at the same time; alias for `upm fetch; upm install;`
 
 ## Install
 
@@ -116,10 +119,9 @@ upm install <packages_files> [options]
 
 Options:
 - all global options
-- `--reinstall` - if this package is olready installed, use this option to force reinstall
-- `-S` | `--sudo` - commands can only be run with sudo
-- `--dir [dir]` - install to dir
-- `--dont-remove` - dont remove from downloads after installing
+- `-R` | `--reinstall` - if this package is olready installed, use this option to force reinstall
+- `-S` | `--sudo` - commands can only be run with sudo (placed at /usr/sbin instead of /usr/bin)
+- `-C` | `--clear` - remove from downloads (cache) after installing
 
 ## Remove
 
@@ -132,9 +134,9 @@ upm remove <packages_names> [options]
 
 Options:
 - all global options
-- `-d` - also remove dependencies if they're not using in other packages
-- `--force` - force remove packages (dependencies) if they're using in other packages
-- `-g` - also remove from cache if was
+- `-d` | `--depends` - also remove dependencies if they're not using in other packages
+- `-A` | `--autoremove` - autoremove unused packages
+- `-C` | `--clear` - also remove from cache if was
 
 ## Querry
 
@@ -152,9 +154,14 @@ upm querry *
 
 Options:
 - `-h` | `--help` - display info for this command
-- `--gotten` - use all **gotten** (downloaded) packages
-- `-u` | `--upgradable` - use all packages that is need to be upgraded
-- `--all` use all **fetched** packages
+- `-i` - display only names
+- `-I` - display all info
+- `--cache` - use all cached packages
+- `-u` | `--upgrade` - use all packages that is need to be upgraded
+- `--all` use all fetched packages
+- `--repo <repo>` - search only from one repo
+- `--action <action>` - action what to do woth these packages; enter a name of subcommand
+- `-o <file>` - write output to the file
 
 ## Fetch
 
@@ -170,9 +177,8 @@ upm fetch *
 ```
 
 Options:
-- `-h` | `--help` -- display help of this command
-- `--commmit [commit]` - fetch from commit (not stable versions)
-- `-p` | `--compare` - compare changes (not changing current state)
+- `-h` | `--help` - display help of this command
+- `-A` | `--all` - fetch all repos, even excluded
 
 ## Upgrade
 
@@ -191,6 +197,8 @@ upm upgrade <package_names> [options]
 
 Options:
 - all options from [install](#install)
+- `--not-system` - 
+- `-sys-vers <version>` - install another system version
 - `-f` - fetch before upgrading
 
 ## Config
@@ -204,15 +212,14 @@ upm config [options]
 
 Options:
 - if no options - display where config is located
-- `-h` | `--help` - prints help for __command__
+- `-h` | `--help` - prints help for command
 - `--nano` - open it with nano
-- `--help-config` - helps with configuration (also help is in /usr/share/doc/upm/CONFIGURING.md)
 - `--cat` - display to the terminal (other words: copying entire file to the Standart Output)
-- `--mv [destination]` - rename/move config to another dir
+- `-no-comments` - remove comments from config
 
 # More docs
 
-[This file](./DOCS.md) and much more is going to be in your system after installing here:
+This file and much more is going to be in your system after installing here:
 
 `/usr/share/doc/upm/NAVIGATING.md`
 

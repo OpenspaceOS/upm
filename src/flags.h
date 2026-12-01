@@ -1,0 +1,18 @@
+#ifndef flags
+#define flags
+
+extern char *acts[];
+
+extern char *flags_global[];
+extern char *flags_help[];
+extern char *flags_get[];
+extern char *flags_install[];
+extern char *flags_remove[];
+extern char *flags_fetch[];
+extern char *flags_upgrade[];
+extern char *flags_querry[];
+extern char *flags_config[];
+
+extern char *(*acts_flags[])[];
+
+#endif
