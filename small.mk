@@ -3,12 +3,13 @@ CFLAGS = -Wall -Wextra -static -O3
 TARGET_DIR = bin
 TARGET = small
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
-SRC = main.c install.c flags.c help.c # edit this to add/remove functions from small image
-SRC = $(patsubst %,src/,$(SRC))
+SRC_RAW = main.c libcommon.c install.c flags.c help.c # edit this to add/remove functions from small image
+SRC = $(patsubst %,src/%,$(SRC_RAW))
 OBJ_DIR = obj
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
 
-small: $(OBJ)
+all: $(OBJ)
+	echo $(SRC)
 	@mkdir -p bin/ obj/
 	$(CC) $(CFLAGS) $(OBJ) -o $(TARGET_DIR)/$(TARGET)
 
