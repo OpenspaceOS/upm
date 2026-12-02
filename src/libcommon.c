@@ -17,7 +17,16 @@ int run(char *args[]){
     return 0;
 }
 
-int strindex(char *value, char *cases[], int from){
+int strindex(char symb, char *str, int from){
+    for(int i = from; i<strlen(str); i++){
+        if(symb == str[i]){
+            return i;
+        }
+    }
+    return -1;
+}
+
+int strswitch(char *value, char *cases[], int from){
     for(int i = from; i<charpplen(cases); i++){
         if(strcmp(cases[i], value)==0){
             return i;

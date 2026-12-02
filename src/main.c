@@ -25,7 +25,7 @@ int main(int argc, char *argv[]){
             return 2;
         }
     }
-    int cs = strindex(act, acts, 0);
+    int cs = strswitch(act, acts, 0);
     switch(cs){
         case 0:
             char *chap = "doc";
