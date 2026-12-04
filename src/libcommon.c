@@ -1,5 +1,6 @@
 #include "libcommon.h"
 #include <string.h>
+#include <stdlib.h>
 
 size_t charpplen(char **values){
     if(values == NULL){
@@ -36,11 +37,12 @@ int strswitch(char *value, char *cases[], int from){
 }
 
 char* substr(char* str, int start, int end){
-    if(start==end){return "";}
     end = min(strlen(str),end);
-
-    char ret[start-end] = {};
-    for(int i = 0; i<(end-start); i++){
+    int tlen = end-start+1;
+    char *ret = malloc(tlen * sizeof(char));
+    ret[tlen] = '\0';
+    if(start==end){return ret;}
+    for(int i = 0; i<tlen; i++){
         ret[i] = str[start+i];
     }
     return ret;
