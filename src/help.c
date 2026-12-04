@@ -29,7 +29,7 @@ int help_main(char *chap){
     if(in(chap, help_pages)){
         char *file_path = strcat(help_file_dir, chap);
         run((char *[]){"less", file_path});
-    }else if(strcmp(chap,"NULL")){
+    }else if(strcmp(chap,"NULL")==0){
         help_null();
     }else{
         printf("Unknown paragraph!\n");
