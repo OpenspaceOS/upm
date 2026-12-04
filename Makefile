@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -static
 TARGET_DIR = bin
 TARGET = out
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
-SRC = $(wildcard src/*.c)
+SRC = $(wildcard src/*.c) $(wildcard src/**/*.c)
 OBJ_DIR = obj
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
 
