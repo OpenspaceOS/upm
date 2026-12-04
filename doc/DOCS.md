@@ -11,7 +11,7 @@
 - Arch-based: `$ pacman -S upm`
 - Gentoo-based: `$ emerge --ask --verbose sys-apps/upm`
 - Alpine-based: `$ apk add upm`
-- With small UPM binary: `upm get -i upm`
+- With small UPM binary: `$ upm get -i upm`
 
 ## Building from git
 
@@ -40,7 +40,6 @@ Dependencies:
 - [config](#config)
 
 ## Help
-
 This is first command of all
 
 Usage:
@@ -55,14 +54,15 @@ upm help [chapter] [options]
 
 **A lot of chapters here, if you want to see them, run command natively.**
 
-- global_options - global options for almost every command
-- get_install - download and install packages
-- remove - uninstall and remove the package from your system
-- fetch - get data from servers and mirrors about packages
-- upgrade - upgrade packages and system
-- connect_repo - connect repo to use them for download
-- querry - querry all of installed, downloaded, or fetched packages
-- config - configure how does upm works
+- `global_options` - global options for almost every command
+- `get_install` - download and install packages
+- `remove` - uninstall and remove the package from your system
+- `fetch` - get data from servers and mirrors about packages
+- `upgrade` - upgrade packages and system
+- `connect_repo` - connect repo to use them for download
+- `querry` - querry all of installed, downloaded, or fetched packages
+- `config` - configure how does upm works
+- `usage` - usage for different commands (and examples).
 
 If no chapter specified, will show all docs.
 
@@ -81,19 +81,12 @@ Global Options:
 - `-V` | `--verbose` - display logs and more info
 - `-n` | `--no-action` - don't do anything
 
-Here is header of manDB document about upm:
-
-```text
-UPM HELP. Version 0.0.git
-UPM - unified package manager
-Licence - MIT
-```
-
 > \[!IMPORTANT]
-> You can use repo/package to download pakcage(-s) from this repo; also package=version to download other version of package; and you can use pakcage[atribute=value] to get specific packages
+> You can use `repo/package` sequence to download package(-s) from `repo`;
+> also package=version to download other version of package;
+> and you can use package[atribute=value] to get specific packages.
 
 ## Get
-
 This command can store packages sources offline, but not installing, like a mirror.
 
 Usage:
@@ -109,7 +102,6 @@ Options:
 - `-f` | `--fetch` - fetch at the same time; alias for `upm fetch; upm install;`
 
 ## Install
-
 Install downloaded package to the system. Also removes from downloads for capacity
 
 Usage:
@@ -124,7 +116,6 @@ Options:
 - `-C` | `--clear` - remove from downloads (cache) after installing
 
 ## Remove
-
 Removes package from the system and from downloads.
 
 Usage:
@@ -139,7 +130,6 @@ Options:
 - `-C` | `--clear` - also remove from cache if was
 
 ## Querry
-
 Display all installed packages that matches by querry
 
 Usage:
@@ -164,7 +154,6 @@ Options:
 - `-o <file>` - write output to the file
 
 ## Fetch
-
 Fetch metadata, packages list, versions and other from repos
 
 Usage:
@@ -181,6 +170,7 @@ Options:
 - `-A` | `--all` - fetch all repos, even excluded
 
 ## Upgrade
+Upgrades system and packages to latest version
 
 At most, alias for this command:
 ```bash
@@ -197,12 +187,11 @@ upm upgrade <package_names> [options]
 
 Options:
 - all options from [install](#install)
-- `--not-system` - 
-- `-sys-vers <version>` - install another system version
+- `--not-system` - do not upgrade system, only different packages
+- `--sys-vers <version>` - install another system version
 - `-f` - fetch before upgrading
 
 ## Config
-
 Config UPM for commands and repos
 
 Usage:
@@ -215,7 +204,7 @@ Options:
 - `-h` | `--help` - prints help for command
 - `--nano` - open it with nano
 - `--cat` - display to the terminal (other words: copying entire file to the Standart Output)
-- `-no-comments` - remove comments from config
+- `--no-comments` - remove comments from config
 
 # More docs
 
