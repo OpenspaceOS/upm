@@ -36,6 +36,20 @@ int strswitch(char *value, char *cases[], int from){
     return -1;
 }
 
+int strcount(char symb, char *str, int from){
+    if(str==NULL){return NULL;}
+    if(strlen(str)==0){return 0;}
+    if(strlen(str)==from-1){return 0;}
+
+    int c = 0;
+    for(int i = from; i<strlen(str); i++){
+        if(str[i] == symb){
+            c++;
+        }
+    }
+    return c;
+}
+
 char* substr(char* str, int start, int end){
     end = min(strlen(str),end);
     int tlen = end-start+1;
