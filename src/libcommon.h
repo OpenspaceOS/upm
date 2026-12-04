@@ -1,7 +1,9 @@
+#include <stddef.h>
+
 #ifndef libcommon
 #define libcommon
 
-int charpplen(char **values);
+size_t charpplen(char **values);
 int run(char *params[]);
 int strswitch(char *value, char *cases[], int from);
 int strindex(char symb, char *str, int from);

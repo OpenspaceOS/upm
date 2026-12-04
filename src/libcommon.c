@@ -37,7 +37,7 @@ int strswitch(char *value, char *cases[], int from){
 }
 
 int strcount(char symb, char *str, int from){
-    if(str==NULL){return NULL;}
+    if(str==NULL){return 0;}
     if(strlen(str)==0){return 0;}
     if(strlen(str)==from-1){return 0;}
 

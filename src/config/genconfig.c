@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include "config.h"
 #include "genconfig.h"
-#include "libcommon.h"
 
 int genconfig(bool delcomments) {
     FILE *f = fopen(configpath, "w");
@@ -12,4 +12,5 @@ int genconfig(bool delcomments) {
     }
     fprintf(f, configtext);
     fclose(f);
+    return 0;
 }
