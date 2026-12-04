@@ -22,10 +22,3 @@ clear:
 
 run:
 	$(TARGET_DIR)/$(TARGET) $(args)
-
-testfile: $(OBJ)
-	# this is only for devs and testers, you can remove this
-	@mkdir -p bin/ obj/
-	$(CC) $(CFLAGS) test.c -c -o $(OBJ_DIR)/test.o
-	$(CC) $(CFLAGS)  $(OBJ_DIR)/test.o -o $(TARGET_DIR)/test
-	bin/test

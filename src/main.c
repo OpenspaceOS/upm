@@ -11,7 +11,7 @@ int main(int argc, char *argv[]){
         farg = 1;
     }
     if(argc == farg+1){
-        printf("No action!\nType \"upm help\" for manual.\n");
+        printf("No action!\nType \"upm help\" for subcommands list.\n");
         return 2;
     }
     char *act = argv[farg+1];
@@ -28,8 +28,8 @@ int main(int argc, char *argv[]){
     int cs = strswitch(act, acts, 0);
     switch(cs){
         case 0:
-            char *chap = "doc";
-            for(int i = farg+2; i < argv; i++){
+            char *chap = "NULL";
+            for(int i = farg+2; i < argc; i++){
                 if(argv[i][0] != '-'){
                     chap = argv[i];
                 }
