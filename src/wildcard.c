@@ -35,14 +35,7 @@ bool wcard_eq(char *normal, char *wcard){
                 }
                 char *letts = substr(wcard, bi+1, brkcls);
                 ai++;
-                bool ie = false;
-                for(int i = 0; i<strlen(letts); i++){
-                    if(normal[ai] == letts[i]){
-                        ie = true;
-                        break;
-                    }
-                }
-                if(!ie){
+                if(strindex(normal[ai], letts, 0)){
                     return false;
                 }
                 ai++;bi++;

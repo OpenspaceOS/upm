@@ -32,6 +32,7 @@ int main(int argc, char *argv[]){
             for(int i = farg+2; i < argc; i++){
                 if(argv[i][0] != '-'){
                     chap = argv[i];
+                    break;
                 }
             }
             help_main(chap);

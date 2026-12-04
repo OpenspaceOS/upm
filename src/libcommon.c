@@ -51,9 +51,9 @@ int strcount(char symb, char *str, int from){
 }
 
 char* substr(char* str, int start, int end){
-    end = min(strlen(str),end);
+    end = min(strlen(str), end);
     int tlen = end-start+1;
-    char *ret = malloc(tlen * sizeof(char));
+    char *ret = malloc((tlen+1) * sizeof(char));
     ret[tlen] = '\0';
     if(start==end){return ret;}
     for(int i = 0; i<tlen; i++){
@@ -64,30 +64,39 @@ char* substr(char* str, int start, int end){
 
 char** split(char* text, char* splitter){
     int lens[2] = {strlen(text), strlen(splitter)};
+    if(text == NULL || splitter == NULL || lens[1] == 0){
+        return NULL;
+    }
+
     int count = 0;
-    int poss[lens[0]/lens[1]+1] = {};
-    for(int i = 0; i<lens[0]; i++){
-        for(int j = 0; j<lens[1]; i++){
-            if(text[i+j]!=splitter[j]){
-                break;
-            }
+    char *ret[lens[0] + 1];
+    int start = 0;
+    for(int i = 0; i <= lens[0]; i++){
+        bool match = (i < lens[0] && strncmp(text + i, splitter, lens[1]) == 0);
+        if(match || i == lens[0]){
+            int length = i - start;
+            ret[count] = malloc((length + 1) * sizeof(char));
+            memcpy(ret[count], text + start, length);
+            ret[count][length] = '\0';
+            count++;
+            start = i + lens[1];
+            i += lens[1] - 1;
         }
-        count++;
-        poss[count] = i+lens[0];
     }
-    poss[count+1] = lens[0];
-    char *ret[count] = {};
-    for(int i = 0; i<count; i++){
-        ret[i] = substr(text, poss[i], poss[i+1]-lens[1]);
+    char **rets = malloc((count + 1) * sizeof(char *));
+    if(rets == NULL){
+        for(int i = 0; i < count; i++){
+            free(ret[i]);
+        }
+        return NULL;
     }
-    return ret;
+    for(int i = 0; i < count; i++){
+        rets[i] = ret[i];
+    }
+    rets[count] = NULL;
+    return rets;
 }
 
 bool in(char *value, char **list){
-    for(int i = 0; i<charpplen(list); i++){
-        if(strcmp(value, list[i])==0){
-            return true;
-        }
-    }
-    return false;
+    return strswitch(value, list, 0)!=-1;
 }
