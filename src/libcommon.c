@@ -1,5 +1,6 @@
 #include "libcommon.h"
 #include <string.h>
+#include <stdbool.h>
 #include <stdlib.h>
 
 size_t charpplen(char **values){

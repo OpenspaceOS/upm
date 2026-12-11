@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <stdbool.h>
 
 #ifndef libcommon
 #define libcommon
