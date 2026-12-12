@@ -6,7 +6,8 @@ OBJ_DIR = obj
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
 LDFLAGS = -Wl,--threads,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
-SRC = $(wildcard src/*.c) $(wildcard src/**/*.c)
+SRC_DIR = src
+SRC = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/**/*.c)
 
 all: $(TARGET_DIR)/$(TARGET)
 

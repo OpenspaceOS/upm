@@ -7,7 +7,8 @@ OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
 LDFLAGS = -Wl,--threads,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
 SRC_RAW = main.c libcommon.c install.c flags.c help.c # edit this to add/remove functions from small image
-SRC = $(patsubst %,src/%,$(SRC_RAW))
+SRC_DIR = src
+SRC = $(patsubst %,$(SRC_DIR)/%,$(SRC_RAW))
 
 all: $(OBJ)
 	echo $(SRC)
