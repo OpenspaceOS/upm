@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "wildcard.h"
-#include "libcommon.h"
-#include "libstr.h"
+#include "libs/libcommon.h"
+#include "libs/libstr.h"
 
 bool wcard_check(char *wcard){
     for(int i = 0; i < strlen(wcard); i++){

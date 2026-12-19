@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "libcommon.h"
+#include "libs/libcommon.h"
 #include "help.h"
 
 char *help_file_dir = "/usr/share/upm/doc/";

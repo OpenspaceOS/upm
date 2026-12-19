@@ -3,7 +3,7 @@
 #include <string.h>
 #include "flags.h"
 #include "help.h"
-#include "libcommon.h"
+#include "libs/libcommon.h"
 
 int main(int argc, char *argv[]){
     int farg = 0;
