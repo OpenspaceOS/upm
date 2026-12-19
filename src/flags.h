@@ -1,5 +1,5 @@
-#ifndef flags
-#define flags
+#ifndef FLAGS_H
+#define FLAGS_H
 
 extern char *acts[];
 

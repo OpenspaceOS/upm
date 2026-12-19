@@ -1,8 +1,8 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#ifndef libcommon
-#define libcommon
+#ifndef LIBCOMMON_H
+#define LIBCOMMON_H
 
 size_t charpplen(char **values);
 int run(char *params[]);

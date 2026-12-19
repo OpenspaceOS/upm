@@ -1,5 +1,5 @@
-#ifndef libstr
-#define libstr
+#ifndef LIBSTR_H
+#define LIBSTR_H
 
 int strindex(char symb, char *str, int from);
 int strcount(char symb, char *str, int from);
