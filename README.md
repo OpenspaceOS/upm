@@ -33,7 +33,8 @@ It will make small functional upm image that only can download and install packa
 # Commands
 
 > \[!NOTE]
-> All commands are here is subcommands for global util `upm` will represent as `upm <command>`.
+> All commands are here is subcommands for global util `upm`.
+> They will represent as `upm <command>`.
 
 - help
 - get
