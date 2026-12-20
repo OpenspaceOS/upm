@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -static -std=c23
+CFLAGS = -Wall -Wextra -static -std=c23 -Isrc/libs
 TARGET_DIR = bin
 TARGET = out
 OBJ_DIR = obj

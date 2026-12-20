@@ -1,5 +1,5 @@
 #include "flags.h"
-#include "libs/libcommon.h"
+#include "libcommon.h"
 
 char *acts[] = {"help", "install", "remove", "fetch", "upgrade", "search", "config"};
 char *flags_global[] = {"-help|h", "-version|v", "-force|F", "-confirm|Y", "-no-action|n", "-verbose|V", "-"};
