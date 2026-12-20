@@ -60,9 +60,7 @@ char** split(char* text, char* splitter){
 }
 
 int strcount(char symb, char *str, int from){
-    if(str==NULL){return 0;}
-    if(strlen(str)==0){return 0;}
-    if(strlen(str)==from-1){return 0;}
+    if(str==NULL || strlen(str)==0 || strlen(str)==from-1){return 0;}
 
     int c = 0;
     for(int i = from; i<strlen(str); i++){
@@ -71,4 +69,15 @@ int strcount(char symb, char *str, int from){
         }
     }
     return c;
+}
+
+int* strcountpos(char symb, char *str, int from){
+	int times = strcount(symb, str, from);
+	int *ret = malloc(times * sizeof(int));
+	if(times==0){return ret;}
+	ret[0] = strindex(symb, str, from);
+	for(int i = 1; i<times; i++){
+		ret[i] = strindex(symb, str, ret[i-1]);
+	}
+	return ret;
 }
