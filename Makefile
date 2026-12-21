@@ -9,11 +9,13 @@ MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
 SRC_DIR = src
 SRC = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/**/*.c)
 
-all: $(TARGET_DIR)/$(TARGET)
+all: $(TARGET_DIR)
 
-$(TARGET_DIR)/$(TARGET): $(OBJ)
+$(TARGET_DIR): $(OBJ)
 	mkdir $(TARGET_DIR) -p
 	$(CC) $(LDFLAGS) $(OBJ) -o $(TARGET_DIR)/$(TARGET)
+
+$(OBJ_DIR): $(OBJ)
 
 $(OBJ_DIR)/%.o: %.c
 	@mkdir $(dir $@) -p

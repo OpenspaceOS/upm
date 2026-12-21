@@ -10,10 +10,14 @@ SRC_RAW = main.c libcommon.c install.c flags.c help.c # edit this to add/remove 
 SRC_DIR = src
 SRC = $(patsubst %,$(SRC_DIR)/%,$(SRC_RAW))
 
-all: $(OBJ)
+all: $(TARGET_DIR)
+
+$(TARGET_DIR): $(OBJ)
 	echo $(SRC)
 	@mkdir -p bin/ obj/
 	$(CC) $(LDFLAGS) $(OBJ) -o $(TARGET_DIR)/$(TARGET)
+
+$(OBJ_DIR): $(OBJ)
 
 $(OBJ_DIR)/%.o: %.c
 	@mkdir $(dir $@) -p
