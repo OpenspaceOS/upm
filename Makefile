@@ -4,7 +4,7 @@ TARGET_DIR = bin
 TARGET = out
 OBJ_DIR = obj
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
-LDFLAGS = -Wl,--threads,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
+LDFLAGS = -fuse-ld=lld -Wl,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
 SRC_DIR = src
 SRC = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/**/*.c)

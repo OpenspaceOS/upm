@@ -4,7 +4,7 @@ TARGET_DIR = bin
 TARGET = small
 OBJ_DIR = obj
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
-LDFLAGS = -Wl,--threads,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
+LDFLAGS = -fuse-ld=lld -Wl,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
 SRC_RAW = main.c libcommon.c install.c flags.c help.c # edit this to add/remove functions from small image
 SRC_DIR = src
