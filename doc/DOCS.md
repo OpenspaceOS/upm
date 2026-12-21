@@ -17,7 +17,7 @@
 
 Short (and simple) command (via curl):
 ```bash
-curl -L -O https://raw.githubusercontent.com/Openspaceos/upm/refs/heads/stable/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Openspaceos/upm/refs/heads/stable/install.sh | sh
 ```
 Dependencies:
 - binutils

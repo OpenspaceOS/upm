@@ -26,7 +26,7 @@ __From git__
 
 Short (and simple) command (via curl):
 ```bash
-curl -L -O https://raw.githubusercontent.com/OpenspaceOS/upm/refs/heads/stable/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/OpenspaceOS/upm/refs/heads/stable/install.sh | sh
 ```
 It will make small functional upm image that only can download and install packages, nothing more.
 
