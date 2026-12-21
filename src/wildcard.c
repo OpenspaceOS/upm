@@ -39,6 +39,7 @@ bool wcard_eq(char *normal, char *wcard){
                 if(strindex(normal[ai], letts, 0)){
                     return false;
                 }
+                free(letts);
                 ai++;bi++;
             }else if(wcard[bi] == '{'){
                 int brkcls = strindex('}', wcard, 0);
@@ -54,6 +55,7 @@ bool wcard_eq(char *normal, char *wcard){
                 for(int i = 0; i<brklen; i++){
                     
                 }
+                free(opts);
             }
         }
     }else{
