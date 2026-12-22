@@ -1,6 +1,6 @@
 CC = gcc
-CFLAGS = -static -O2 -Os -Isrc/libs
-CDEBUGFLAGS = -Wall -Wextra -Wno-sign-compare -Wno-unused-variable
+CFLAGS = -Wall -Wextra -static -O2 -Os -Isrc/libs
+CDEBUGFLAGS = -Wno-sign-compare -Wno-unused-variable
 TARGET_DIR = bin
 TARGET = small
 OBJ_DIR = obj
@@ -11,7 +11,7 @@ SRC_RAW = main.c flags.c help.c $(shell find $(SRC_DIR)/libs -type f -name *.c) 
 SRC_DIR = src
 SRC = $(patsubst %,$(SRC_DIR)/%,$(SRC_RAW))
 
-ifneq ($(filter no-warn,$(MAKECMDGOALS)),)
+ifneq ($(filter warn,$(MAKECMDGOALS)),)
 CWARNFLAGS :=
 endif
 
@@ -34,5 +34,5 @@ clear:
 run:
 	$(TARGET_DIR)/$(TARGET) get -i upm
 
-no-warn:
+warn:
 	@:

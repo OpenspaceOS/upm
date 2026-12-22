@@ -1,6 +1,6 @@
 CC = gcc
-CFLAGS = -static -Isrc/libs
-CWARNFLAGS = -Wall -Wextra -Wno-sign-compare -Wno-unused-variable -Wno-unused-parameter
+CFLAGS = -Wall -Wextra -static -Isrc/libs
+CWARNFLAGS = -Wno-sign-compare -Wno-unused-variable -Wno-unused-parameter
 TARGET_DIR = bin
 TARGET = out
 OBJ_DIR = obj
@@ -10,7 +10,7 @@ MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
 SRC_DIR = src
 SRC = $(shell find $(SRC_DIR) -type f -name *.c)
 
-ifneq ($(filter no-warn,$(MAKECMDGOALS)),)
+ifneq ($(filter warn,$(MAKECMDGOALS)),)
 CWARNFLAGS :=
 endif
 
@@ -32,5 +32,5 @@ clear:
 run:
 	$(TARGET_DIR)/$(TARGET) $(args)
 
-no-warn:
+warn:
 	@:
