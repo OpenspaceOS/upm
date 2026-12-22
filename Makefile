@@ -8,7 +8,7 @@ OBJ = $(patsubst %,$(OBJ_DIR)/%,$(SRC:.c=.o))
 LDFLAGS = -fuse-ld=lld -Wl,--as-needed,--Map=$(OBJ_DIR)/$(TARGET).map
 MAKEFLAGS += -j$(shell nproc) --warn-undefined-variables
 SRC_DIR = src
-SRC = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/**/*.c)
+SRC = $(shell find $(SRC_DIR) -type f -name *.c)
 
 ifneq ($(filter no-warn,$(MAKECMDGOALS)),)
 CWARNFLAGS :=
