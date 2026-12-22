@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
-#ifndef genconfig_h
-#define genconfig_h
+#ifndef CONFIG_GEN_H
+#define CONFIG_GEN_H
 
 static const unsigned char configtext[] = {
     #embed "../../share/config.conf"
