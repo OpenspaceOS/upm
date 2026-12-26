@@ -3,11 +3,10 @@
 #define PACKAGES_H
 
 typedef struct {
-    char id[16];
-    char *vers;
-    char *author;
+    char name[16];
     char repo[16];
-    char *licenses[];
+    char path[256];
+    char hash[65];
 } package;
 
 #endif

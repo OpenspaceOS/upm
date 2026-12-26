@@ -4,7 +4,5 @@
 
 int config_gen(bool delcomments){
     genconfig(delcomments);
-    printf("Config generated at ");
-    printf(configpath);
-    printf(".\n");
+    printf("Config generated at %s.\n", configpath);
 }
