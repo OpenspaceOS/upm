@@ -67,24 +67,27 @@ upm help [chapter] [options]
 If no chapter specified, will show all docs.
 
 Options:
-- `--man` | `--less` | `--cat` - option how to display this text
+- `--less` | `--cat` - option how to display this text
 - `--more` - display more information than usual
 - `--examples` - show examples of using command
 
 ## Global options and header
 
 Global Options:
-- `-y` | `--yes` - automaticaly answer "yes" for all questions
+- `-Y` | `--confirm` - automaticaly answer "yes" for all questions
 - `-S` | `--sudo` - installing, removing, using package or using repo only if superuser were used
 - `-h` | `--help` - display help of command
-- `-F` | `--force` - force action
-- `-V` | `--verbose` - display logs and more info
-- `-n` | `--no-action` - don't do anything
+- `-F` | `--force` - do all dangerous actions on purpose
+- `-v` | `--version` - display version of UPM or subcommand and quit. doesn't taking any other arguments
+- `-N` | `--no-action` - formaly do something but don't change any file in system. useful to check internet connection
+- `-V` | `--verbose` - display commands that are executing in logs (stderr)
+- `--` - end pushing any flags, next flags is not only arguments (could be a package name)
 
 > \[!IMPORTANT]
-> You can use `repo/package` sequence to download package(-s) from `repo`;
-> also package=version to download other version of package;
-> and you can use package[atribute=value] to get specific packages.
+> You can use `repo:package` to download pakcage(-s) from this repo;
+> also `package=version` to download other version of package;
+> and you can use `pakcage[atribute=value]` to get specific packages;
+> btw, wildcard included: `linux-*`
 
 ## Get
 This command can store packages sources offline, but not installing, like a mirror.
@@ -95,11 +98,9 @@ upm get <packages_names> [options]
 ```
 
 Options:
-- all global options
 - `-i` | `--install` - install when downloaded; alias for `upm get; upm install;`
-- `--mirror <mirror>` - download from mirror (may be useful for speed optimisation on VPN)
-- `--repo <repo>` - download from repo (may be useful if there is a package)
-- `-f` | `--fetch` - fetch at the same time; alias for `upm fetch; upm install;`
+- `-f` | `--fetch` - fetch repos for new packages
+- `--mirror [mirror]` - download from mirror (may be useful for speed optimisation on VPN)
 
 ## Install
 Install downloaded package to the system. Also removes from downloads for capacity
@@ -110,10 +111,11 @@ upm install <packages_files> [options]
 ```
 
 Options:
-- all global options
-- `-R` | `--reinstall` - if this package is olready installed, use this option to force reinstall
-- `-S` | `--sudo` - commands can only be run with sudo (placed at /usr/sbin instead of /usr/bin)
-- `-C` | `--clear` - remove from downloads (cache) after installing
+- `--reinstall` - if this package is olready installed, use this option to force reinstall
+- `-S` | `--sudo` - commands can only be run with sudo
+- `--root [dir]` - install to some other root from your own
+- `--clear` - remove from downloads after installing
+- `--cache` - dont remove from downloads (cache) after installing
 
 ## Remove
 Removes package from the system and from downloads.
@@ -124,10 +126,9 @@ upm remove <packages_names> [options]
 ```
 
 Options:
-- all global options
-- `-d` | `--depends` - also remove dependencies if they're not using in other packages
-- `-A` | `--autoremove` - autoremove unused packages
-- `-C` | `--clear` - also remove from cache if was
+- `-d` | `--deps` - also remove dependencies if they're not using in other packages
+- `-A` | `--autorm` - remove all packages that was not installed by hand or not using by any package
+- `-g` - also remove from cache if was
 
 ## Querry
 Display all installed packages that matches by querry
@@ -143,15 +144,12 @@ upm querry *
 ```
 
 Options:
-- `-h` | `--help` - display info for this command
-- `-i` - display only names
-- `-I` - display all info
-- `--cache` - use all cached packages
-- `-u` | `--upgrade` - use all packages that is need to be upgraded
-- `--all` use all fetched packages
-- `--repo <repo>` - search only from one repo
-- `--action <action>` - action what to do woth these packages; enter a name of subcommand
-- `-o <file>` - write output to the file
+- `--action` - do some action with them: remove, install, display info, etc.
+- `--cached` - use all **cached** (downloaded) packages
+- `-u` | `--upgradable` - use all packages that is need to be upgraded
+- `-a` | `--all` use all **fetched** packages
+- `-i` | `--info` - display more info
+- `-n` | `--name` - display name only
 
 ## Fetch
 Fetch metadata, packages list, versions and other from repos
@@ -166,7 +164,7 @@ upm fetch *
 ```
 
 Options:
-- `-h` | `--help` - display help of this command
+- `--commmit [commit]` - fetch from commit
 - `-A` | `--all` - fetch all repos, even excluded
 
 ## Upgrade
@@ -183,13 +181,13 @@ upm upgrade <package_names> [options]
 ```
 
 > \[!IMPORTANT]
-> Prerunning `upm fetch *` may be useful
+> Prerunning `upm fetch *` or using `-f` may be useful
 
 Options:
 - all options from [install](#install)
-- `--not-system` - do not upgrade system, only different packages
-- `--sys-vers <version>` - install another system version
-- `-f` - fetch before upgrading
+- `-f` | `--fetch` - fetch before upgrading
+- `--to-version [version]` - upgrade to exact version, if you want
+- `--system` | `--no-system` - upgrade only system packages, or all except system packages
 
 ## Config
 Config UPM for commands and repos
@@ -201,16 +199,15 @@ upm config [options]
 
 Options:
 - if no options - display where config is located
-- `-h` | `--help` - prints help for command
-- `--nano` - open it with nano
+- `--edit` - open it with editor
 - `--cat` - display to the terminal (other words: copying entire file to the Standart Output)
-- `--no-comments` - remove comments from config
+- `--gen-config` - generate new config, can remove custom repos!
 
 # More docs
 
 This file and much more is going to be in your system after installing here:
 
-`/usr/share/doc/upm/NAVIGATING.md`
+`/usr/share/doc/upm/README.md`
 
 # End
 
