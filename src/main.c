@@ -6,15 +6,11 @@
 #include "libcommon.h"
 
 int main(int argc, char *argv[]){
-    int farg = 0;
-    if(strcmp(argv[0], "sudo")==0){
-        farg = 1;
-    }
-    if(argc == farg+1){
+    if(argc == 1){
         printf("No action!\nType \"upm help\" for subcommands list.\n");
         return 2;
     }
-    char *act = argv[farg+1];
+    char *act = argv[1];
     if(act[0] == '-'){
         if(in(act, (char *[]){"--help", "-h"})){
             printf("To open help, run \"upm help --less\"");
@@ -29,7 +25,7 @@ int main(int argc, char *argv[]){
     switch(cs){
         case 0:
             char *chap = "NULL";
-            for(int i = farg+2; i < argc; i++){
+            for(int i = 2; i < argc; i++){
                 if(argv[i][0] != '-'){
                     chap = argv[i];
                     break;
