@@ -1,4 +1,7 @@
 #include "libcommon.h"
+#include <string.h>
+#include <stdlib.h>
+#include <stdbool.h>
 #include "flags.h"
 
 char *acts[] = {"help", "get", "install", "remove", "fetch", "upgrade", "querry", "config"};
@@ -17,24 +20,77 @@ char** flags_act(char *act){
     int ind = strswitch(act, acts, 0);
     if(ind!=-1){
         switch(ind){
-            case 0:
-                return flags_help;
-            case 1:
-                return flags_get;
-            case 2:
-                return flags_install;
-            case 3:
-                return flags_remove;
-            case 4:
-                return flags_fetch;
-            case 5:
-                return flags_upgrade;
-            case 6:
-                return flags_querry;
-            case 7:
-                return flags_config;
+            case 0: return flags_help;
+            case 1: return flags_get;
+            case 2: return flags_install;
+            case 3: return flags_remove;
+            case 4: return flags_fetch;
+            case 5: return flags_upgrade;
+            case 6: return flags_querry;
+            case 7: return flags_config;
+            default: break;
         }
     }else{
         return NULL;
     }
+}
+
+char** get_flags(char** argv, int from, int to){
+    if(
+        charpplen(argv)-1<to || from>=to || argv==NULL
+    ){return NULL;}
+    int count = 0;
+    int maxlen = 0;
+    for(int i = from; i < to; i++){
+        if(argv[i][0] == '-'){
+            count++;
+            maxlen = max(maxlen, strlen(argv[i]));
+        }else if(argv[i] == "--"){
+            break;
+        }
+    }
+    if(count > 0){
+        char** ret = malloc(sizeof(char)*(count)*(maxlen));
+        int ii = 0;
+        for(int i = from; i < to; i++){
+            if(argv[i][0] == '-'){
+                ret[ii] = argv[i];
+                ii++;
+            }else if(argv[i] == "--"){
+                break;
+            }
+        }
+        return ret;
+    }
+    return NULL;
+}
+char** get_args(char** argv, int from, int to){
+    if(
+        charpplen(argv)-1<to || from>=to || argv==NULL
+    ){return NULL;}
+    int count = 0;
+    int maxlen = 0;
+    bool all_now = false;
+    for(int i = from; i < to; i++){
+        if(argv[i][0] != '-' || all_now){
+            count++;
+            maxlen = max(maxlen, strlen(argv[i]));
+        }else{
+            if(argv[i] == "--"){
+                all_now = true;
+            }
+        }
+    }
+    if(count > 0){
+        char** ret = malloc(sizeof(char)*(count)*(maxlen));
+        int ii = 0;
+        for(int i = from; i < to; i++){
+            if(argv[i][0] != '-'){
+                ret[ii] = argv[i];
+                ii++;
+            }
+        }
+        return ret;
+    }
+    return NULL;
 }
