@@ -45,7 +45,7 @@ char** get_flags(char** argv, int from, int to){
         if(argv[i][0] == '-'){
             count++;
             maxlen = max(maxlen, strlen(argv[i]));
-        }else if(argv[i] == "--"){
+        }else if(strcmp(argv[i] , "--")==0){
             break;
         }
     }
@@ -56,7 +56,7 @@ char** get_flags(char** argv, int from, int to){
             if(argv[i][0] == '-'){
                 ret[ii] = argv[i];
                 ii++;
-            }else if(argv[i] == "--"){
+            }else if(strcmp(argv[i] , "--")==0){
                 break;
             }
         }
@@ -76,7 +76,7 @@ char** get_args(char** argv, int from, int to){
             count++;
             maxlen = max(maxlen, strlen(argv[i]));
         }else{
-            if(argv[i] == "--"){
+            if(strcmp(argv[i] , "--")==0){
                 all_now = true;
             }
         }
