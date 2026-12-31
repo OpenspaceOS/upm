@@ -4,6 +4,6 @@
 #define CONFIG_H
 
 int config_gen(bool delcomments);
-static const char configpath[] = "share/newconfig.conf";
+static const char configpath[] = "etc/upm/upm.conf";
 
 #endif

@@ -36,6 +36,12 @@ int main(int argc, char *argv[]){
         case 1:
             int found = -1;
             break;
+        case 7:
+            int code = 0;
+            if(in("--gen-config", argv)){
+                code = config_gen(false);
+            }
+            return code;
         default:
             if(0<=cs && cs<charpplen(acts)){
                 printf("Not programmed action!\n");

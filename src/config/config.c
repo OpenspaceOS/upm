@@ -3,6 +3,10 @@
 #include "genconfig.h"
 
 int config_gen(bool delcomments){
-    genconfig(delcomments);
+    int code = genconfig(delcomments);
+    if(code != 0){
+        return code;
+    }
     printf("Config generated at %s.\n", configpath);
+    return 0;
 }
