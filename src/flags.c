@@ -50,7 +50,10 @@ char** get_flags(char** argv, int from, int to){
         }
     }
     if(count > 0){
-        char** ret = malloc(sizeof(char)*(count)*(maxlen));
+        char** ret = malloc((count + 1) * sizeof(char *));
+        if(ret == NULL){
+            return NULL;
+        }
         int ii = 0;
         for(int i = from; i < to; i++){
             if(argv[i][0] == '-'){
@@ -60,6 +63,7 @@ char** get_flags(char** argv, int from, int to){
                 break;
             }
         }
+        ret[ii] = NULL;
         return ret;
     }
     return NULL;

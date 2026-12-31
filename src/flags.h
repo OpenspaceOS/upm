@@ -15,5 +15,6 @@ extern char *flags_config[];
 
 extern char** flags_act(char* act);
 char** get_flags(char** argv, int from, int to);
+char** get_args(char** argv, int from, int to);
 
 #endif

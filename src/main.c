@@ -3,6 +3,7 @@
 #include <string.h>
 #include "flags.h"
 #include "help.h"
+#include "config/config.h"
 #include "libcommon.h"
 
 int main(int argc, char *argv[]){
@@ -21,6 +22,8 @@ int main(int argc, char *argv[]){
             return 2;
         }
     }
+    char** flags = get_flags(argv, 0, argc);
+    char** argvf = get_args(argv, 0, argc);
     int cs = strswitch(act, acts, 0);
     switch(cs){
         case 0:
@@ -38,7 +41,7 @@ int main(int argc, char *argv[]){
             break;
         case 7:
             int code = 0;
-            if(in("--gen-config", argv)){
+            if(in("--gen-config", flags)){
                 code = config_gen(false);
             }
             return code;
