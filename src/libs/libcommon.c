@@ -31,3 +31,9 @@ int strswitch(char *value, char *cases[], int from){
 bool in(char *value, char **list){
     return strswitch(value, list, 0)!=-1;
 }
+
+void sfex(int code){
+    if(code != 0){
+        exit(code);
+    }
+}
